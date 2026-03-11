@@ -1,0 +1,45 @@
+sheet_name: Ledger
+header_row: 1
+required_columns:
+  - ID
+  - Title
+  - Status
+  - UpdatedAt
+
+columns:
+  ID: record_id
+  Title: title
+  Status: status
+  UpdatedAt: updated_at
+  Owner: owner
+
+unique_key: record_id
+
+notion_properties:
+  title:
+    type: title
+    name: Name
+  record_id:
+    type: rich_text
+    name: Record ID
+  status:
+    type: select
+    name: Status
+  updated_at:
+    type: date
+    name: Updated At
+  owner:
+    type: rich_text
+    name: Owner
+
+keywords:
+  mode: prefix
+  prefix: KW_
+  # mode: explicit
+  # columns: [Keyword1, Keyword2, Keyword3]
+  target_property_name: Keywords
+  delimiter: ","
+
+notion:
+  request_timeout_sec: 20
+  max_retries: 3
